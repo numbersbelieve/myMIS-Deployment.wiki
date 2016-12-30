@@ -20,7 +20,7 @@ The script receives three mandatory parameters:
 Additionally, it has optional parameters:
 * **Force**: The `-Force` flag makes the process assume "yes" to any user input requested by the script;
 * **WhatIf**: The `-WhatIf` flag displays all the details of a normal update, without performing any changes (x migrations with scripts detected, migrating to version Y...);
-* **WhatIf**: The `-Version` parameter forces the migration to look for a specific version instead of the most recent version available in the update feed.
+* **Version**: The `-Version` parameter forces the migration to look for a specific version instead of the most recent version available in the update feed.
 
 ## Execution flow
 The script first starts off by obtaining the list of all the available updates. Then, it asks the platform for its current version.
