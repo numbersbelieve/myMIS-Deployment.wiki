@@ -20,7 +20,7 @@ The script receives three mandatory parameters:
 Additionally, it has optional parameters:
 * **Force**: The `-force` flag makes the process assume "yes" to any user input requested by the script;
 * **DryRun**: The `-dryRun` flag displays all the details of a normal update, without performing any changes (x migrations with scripts detected, migrating to version Y...);
-* **Version**: The `-version` parameter forces the migration to look for a specific version instead of the most recent version available in the update feed.
+* **DesiredVersion**: The `-desiredVersion` parameter forces the migration to look for a specific version instead of the most recent version available in the update feed.
 
 ## Execution flow
 The script first starts off by obtaining the list of all the available updates. Then, it asks the platform for its current version.
