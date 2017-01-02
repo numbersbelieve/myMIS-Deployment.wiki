@@ -21,9 +21,12 @@ Additionally, it has optional parameters:
 * **Force**: The `-Force` flag makes the process assume "yes" to any user input requested by the script;
 * **WhatIf**: The `-WhatIf` flag displays all the details of a normal update, without performing any changes (x migrations with scripts detected, migrating to version Y...);
 * **Version**: The `-Version` parameter forces the migration to look for a specific version instead of the most recent version available in the update feed.
+* **Slot**: The `-Slot` parameter makes the migration upload to a slot of the web app instead of the production slot. If left empty or input as Production, it will replace the production slot.
 
 ## Execution flow
 The script first starts off by obtaining the list of all the available updates. Then, it asks the platform for its current version.
+
+If we are working with a Slot deployment, the current version is compared to the one that already exists in that slot. **We recommend the slot to be fresh every time a slot deployment is performed!** It is possible to deploy to a slot even if it does not have the same version as the Production slot, but it can cause configuration inconsistencies.
 
 If there is no specified version by the user, the update process will update the platform to the latest version available.
 
@@ -36,6 +39,8 @@ If we are performing an update to the same version or to an earlier version of t
 If any migrations were executed, the script waits for the site to restart, to avoid [a race condition](https://blogs.msdn.microsoft.com/hosamshobak/2016/05/26/arm-template-msdeploy-race-condition-issue/).
 
 The next step is to update the binaries of the platform. To perform this, the script invokes an ARM template that uses a MSDeploy resource to place a package on the site we identify when launching the script.
+
+After the binaries are uploaded, if we are in a Slot update, the script will prompt the user as to whether they want to perform the swap or not. If they want to perform it manually (e.g. warmup scenario, delayed updates), the script will print out a message informing that the swap was not performed, and complete its execution. Otherwise, it will perform the swap between the desired slot and Production.
 
 ## Script Execution
 Some versions of the platform require changes to the platform's configuration values (for example, adding new connection strings, or deleting unused configuration values, or adding new options for users to configure their platform). This is done by invoking Powershell scripts that are hosted together with the packages.
