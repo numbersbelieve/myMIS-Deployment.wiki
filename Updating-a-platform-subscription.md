@@ -19,6 +19,7 @@ The script receives three mandatory parameters:
 
 Additionally, it has optional parameters:
 * **Force**: The `-Force` flag makes the process assume "yes" to any user input requested by the script;
+* **AllowReupdate**: The `-AllowReupdate` flag must be explicitly set to true to allow for rollbacks of updates or for reupdating to the same version. `-Force` is overriden by this flag in these cases;
 * **WhatIf**: The `-WhatIf` flag displays all the details of a normal update, without performing any changes (x migrations with scripts detected, migrating to version Y...);
 * **Version**: The `-Version` parameter forces the migration to look for a specific version instead of the most recent version available in the update feed.
 * **Slot**: The `-Slot` parameter makes the migration upload to a slot of the web app instead of the production slot. If left empty or input as Production, it will replace the production slot.
