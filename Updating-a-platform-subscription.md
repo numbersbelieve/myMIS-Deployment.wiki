@@ -18,11 +18,12 @@ The script receives three mandatory parameters:
 * **ResourceGroupName**: The name of the Azure Resource Group the platform was installed in.
 
 Additionally, it has optional parameters:
-* **Force**: The `-Force` flag makes the process assume "yes" to any user input requested by the script;
-* **AllowReupdate**: The `-AllowReupdate` flag must be explicitly set to true to allow for rollbacks of updates or for reupdating to the same version. `-Force` is overriden by this flag in these cases;
+* **Force**: The `-Force` flag makes the process assume "yes" to any user input requested by the script. (on a case of a possible rollback or reupdate, "yes" will make it stop);
 * **WhatIf**: The `-WhatIf` flag displays all the details of a normal update, without performing any changes (x migrations with scripts detected, migrating to version Y...);
 * **Version**: The `-Version` parameter forces the migration to look for a specific version instead of the most recent version available in the update feed.
 * **Slot**: The `-Slot` parameter makes the migration upload to a slot of the web app instead of the production slot. If left empty or input as Production, it will replace the production slot.
+* **ResourceNameString**: The `-ResourceNameString` parameter determines if users want to have any new resources that are created in version migrations created with a specific suffix (e.g. the company name). If ommitted, it will parse the string used to create the web app and obtain the uniqueString from the ARM template).
+* **FeedURL**: Allows users to define an alternative feed to download from. Important in testing or if users want to mirror our updates.
 
 ## Execution flow
 The script first starts off by obtaining the list of all the available updates. Then, it asks the platform for its current version.
